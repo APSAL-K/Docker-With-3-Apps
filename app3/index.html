@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 3 - Stopwatch</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    }
+    .card {
+      background: #1e1e2f;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      width: 380px;
+      text-align: center;
+    }
+    .badge { display: inline-block; background: #f7971e; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-bottom: 20px; }
+    h1 { color: #ffd200; margin-bottom: 24px; }
+    .time {
+      font-size: 56px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+    .time small { font-size: 28px; color: #f7971e; }
+    .btns { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    button {
+      padding: 14px 22px;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .start { background: #38ef7d; color: #1e1e2f; }
+    .start:hover { background: #2bc766; }
+    .stop { background: #e74c3c; }
+    .stop:hover { background: #c0392b; }
+    .lap { background: #2d2d44; }
+    .lap:hover { background: #3d3d5c; }
+    .reset { background: #f7971e; }
+    .reset:hover { background: #d47e12; }
+    ul { list-style: none; max-height: 140px; overflow-y: auto; text-align: left; }
+    li { color: #ccc; padding: 8px 12px; background: #2d2d44; border-radius: 6px; margin-bottom: 6px; display: flex; justify-content: space-between; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">App 3 · Port 8082</span>
+    <h1>⏱️ Stopwatch</h1>
+    <div class="time" id="time">00:00<small>.00</small></div>
+    <div class="btns">
+      <button class="start" id="toggle" onclick="toggle()">Start</button>
+      <button class="lap" onclick="lap()">Lap</button>
+      <button class="reset" onclick="reset()">Reset</button>
+    </div>
+    <ul id="laps"></ul>
+  </div>
+  <script>
+    let elapsed = 0, timer = null, running = false, count = 0;
+    const timeEl = document.getElementById('time');
+    const toggleBtn = document.getElementById('toggle');
+
+    function format(ms) {
+      const m = String(Math.floor(ms / 60000)).padStart(2, '0');
+      const s = String(Math.floor((ms % 60000) / 1000)).padStart(2, '0');
+      const cs = String(Math.floor((ms % 1000) / 10)).padStart(2, '0');
+      return `${m}:${s}<small>.${cs}</small>`;
+    }
+    function render() { timeEl.innerHTML = format(elapsed); }
+
+    function toggle() {
+      if (running) {
+        clearInterval(timer);
+        toggleBtn.textContent = 'Start';
+        toggleBtn.className = 'start';
+      } else {
+        const start = Date.now() - elapsed;
+        timer = setInterval(() => { elapsed = Date.now() - start; render(); }, 10);
+        toggleBtn.textContent = 'Stop';
+        toggleBtn.className = 'stop';
+      }
+      running = !running;
+    }
+    function lap() {
+      if (elapsed === 0) return;
+      count++;
+      const li = document.createElement('li');
+      li.innerHTML = `<span>Lap ${count}</span><span>${format(elapsed)}</span>`;
+      document.getElementById('laps').prepend(li);
+    }
+    function reset() {
+      clearInterval(timer);
+      elapsed = 0; running = false; count = 0;
+      toggleBtn.textContent = 'Start';
+      toggleBtn.className = 'start';
+      document.getElementById('laps').innerHTML = '';
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>

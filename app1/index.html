@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 1 - Todo App</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 400px;
+    }
+    h1 { color: #764ba2; margin-bottom: 8px; }
+    .badge { display: inline-block; background: #667eea; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-bottom: 20px; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 20px; }
+    input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; }
+    button { padding: 12px 20px; background: #764ba2; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    button:hover { background: #5a3780; }
+    ul { list-style: none; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #f5f5f5; border-radius: 8px; margin-bottom: 8px; }
+    li span { cursor: pointer; }
+    li.done span { text-decoration: line-through; color: #999; }
+    .del { background: #e74c3c; padding: 4px 10px; font-size: 12px; }
+    .del:hover { background: #c0392b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">App 1 · Port 8080</span>
+    <h1>📝 Todo App</h1>
+    <div class="input-row">
+      <input id="task" type="text" placeholder="What needs to be done?" />
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="list"></ul>
+  </div>
+  <script>
+    function addTask() {
+      const input = document.getElementById('task');
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement('li');
+      const span = document.createElement('span');
+      span.textContent = text;
+      span.onclick = () => li.classList.toggle('done');
+      const del = document.createElement('button');
+      del.textContent = 'X';
+      del.className = 'del';
+      del.onclick = () => li.remove();
+      li.appendChild(span);
+      li.appendChild(del);
+      document.getElementById('list').appendChild(li);
+      input.value = '';
+    }
+    document.getElementById('task').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+  </script>
+</body>
+</html>
